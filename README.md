@@ -3,18 +3,6 @@
 ```bash
 curl -sL https://agentgateway.dev/install | bash
 
-cat > config.yaml << 'EOF'
-# yaml-language-server: $schema=https://agentgateway.dev/schema/config
-
-llm:
-  port: 3000
-  models:
-  - name: "*"
-    provider: openAI
-    params:
-      hostOverride: "localhost:11434"
-EOF
-
 agentgateway -f config.yaml
 
 curl http://localhost:3000/v1/chat/completions \
@@ -26,3 +14,7 @@ curl http://localhost:3000/v1/chat/completions \
     ]
   }' | jq
 ```
+
+## LLM Observability
+
+UI: <https://github.com/agentgateway/agentgateway/issues/705>
